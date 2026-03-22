@@ -1,0 +1,36 @@
+---
+import Section from "../layout/Section.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+import { proProjects } from "../../data/projects";
+import { getLang, t, localize } from "../../i18n/utils";
+
+const lang = getLang(Astro.url);
+
+const sortedProjects = [...proProjects].sort((a, b) =>
+  b.dateStart.localeCompare(a.dateStart),
+);
+---
+
+<Section id="projects" title={t(lang, "projects.pro.title")} class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="grid gap-6 lg:grid-cols-2">
+    {sortedProjects.map((project) => (
+      <ProjectCard
+        name={project.name}
+        domain={localize(project.domain, lang)}
+        context={localize(project.context, lang)}
+        role={localize(project.role, lang)}
+        teamSize={localize(project.teamSize, lang)}
+        autonomy={localize(project.autonomy, lang)}
+        technologies={project.technologies}
+        challenges={project.challenges.map((c) => localize(c, lang))}
+        responsibilities={project.responsibilities.map((r) => localize(r, lang))}
+        decisions={project.decisions.map((d) => localize(d, lang))}
+        impact={project.impact.map((i) => localize(i, lang))}
+        employer={project.employer}
+        contractType={localize(project.contractType, lang)}
+        dateStart={project.dateStart}
+        dateEnd={project.dateEnd}
+      />
+    ))}
+  </div>
+</Section>

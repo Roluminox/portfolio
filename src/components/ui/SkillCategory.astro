@@ -1,0 +1,71 @@
+---
+import Badge from "./Badge.astro";
+import type { Skill, SkillLevel, SkillIcon } from "../../data/skills";
+import { getLang, t } from "../../i18n/utils";
+
+interface Props {
+  label: string;
+  icon: SkillIcon;
+  skills: Skill[];
+}
+
+const { label, icon, skills } = Astro.props;
+const lang = getLang(Astro.url);
+
+const levelVariant: Record<SkillLevel, "accent" | "default" | "outline"> = {
+  primary: "accent",
+  advanced: "accent",
+  secondary: "default",
+  intermediate: "default",
+  comfortable: "outline",
+  support: "outline",
+};
+
+const levelLabelKey: Record<SkillLevel, string> = {
+  primary: "skills.level.primary",
+  secondary: "skills.level.secondary",
+  support: "skills.level.support",
+  advanced: "skills.level.advanced",
+  intermediate: "skills.level.intermediate",
+  comfortable: "skills.level.comfortable",
+};
+
+const iconPaths: Record<SkillIcon, string> = {
+  code: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5",
+  layers: "M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0L21.75 16.5 12 21.75 2.25 16.5l4.179-2.25m0 0 5.571 3 5.571-3",
+  monitor: "M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25Z",
+  database: "M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125",
+  wrench: "M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l5.653-4.655m5.976-2.895a2.168 2.168 0 0 1 2.852 0 2.168 2.168 0 0 1 0 2.852M15.126 7.584c.38-.514.867-.94 1.45-1.21a4.84 4.84 0 0 1 5.05.87 4.84 4.84 0 0 1 .87 5.05 3.994 3.994 0 0 1-1.21 1.45",
+  window: "M6.75 7.5h.75m3-.75h.75m3-.75h.75M6.75 12h.75m3-.75h.75m3-.75h.75m-9 4.5h.75m3-.75h.75m3-.75h.75M3.375 3h17.25c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125H3.375c-.621 0-1.125-.504-1.125-1.125V4.125C2.25 3.504 2.754 3 3.375 3Z",
+  plug: "M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244",
+  clipboard: "M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15a2.25 2.25 0 0 1 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z",
+};
+---
+
+<div class="rounded-lg border border-zinc-200 bg-white p-5 transition-colors dark:border-zinc-700 dark:bg-zinc-900 scroll-animate">
+  <div class="mb-4 flex items-center gap-2.5">
+    <svg
+      class="h-5 w-5 shrink-0 text-accent-500 dark:text-accent-400"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d={iconPaths[icon]} />
+    </svg>
+    <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+      {label}
+    </h3>
+  </div>
+  <div class="space-y-2">
+    {skills.map((skill) => (
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm text-zinc-700 dark:text-zinc-300">
+          {skill.name}
+        </span>
+        <Badge label={t(lang, levelLabelKey[skill.level])} variant={levelVariant[skill.level]} />
+      </div>
+    ))}
+  </div>
+</div>

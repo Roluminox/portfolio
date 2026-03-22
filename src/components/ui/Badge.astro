@@ -1,0 +1,28 @@
+---
+interface Props {
+  label: string;
+  variant?: "default" | "accent" | "outline";
+  class?: string;
+}
+
+const { label, variant = "default", class: className = "" } = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  default:
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+  accent:
+    "bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300",
+  outline:
+    "border border-zinc-300 text-zinc-600 dark:border-zinc-600 dark:text-zinc-400",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
+    variantClasses[variant],
+    className,
+  ]}
+>
+  {label}
+</span>

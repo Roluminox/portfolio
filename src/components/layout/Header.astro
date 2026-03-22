@@ -1,0 +1,146 @@
+---
+import ThemeToggle from "../ui/ThemeToggle.astro";
+import { getLang, t, getLocalePath, getAlternateLang } from "../../i18n/utils";
+
+const lang = getLang(Astro.url);
+const altLang = getAlternateLang(lang);
+const altPath = `${getLocalePath(altLang)}/`;
+
+const navItems = [
+  { label: t(lang, "nav.about"), href: "#about" },
+  { label: t(lang, "nav.timeline"), href: "#timeline" },
+  { label: t(lang, "nav.skills"), href: "#skills" },
+  { label: t(lang, "nav.projects"), href: "#projects" },
+  { label: t(lang, "nav.contact"), href: "#contact" },
+];
+---
+
+<header
+  class="fixed top-0 z-50 w-full border-b border-zinc-200 bg-white/80 backdrop-blur-md transition-colors dark:border-zinc-800 dark:bg-zinc-950/80"
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <!-- Logo / Name -->
+    <a
+      href={`${getLocalePath(lang)}/`}
+      class="font-mono text-sm font-medium text-zinc-900 transition-colors hover:text-accent-500 dark:text-zinc-100 dark:hover:text-accent-400"
+    >
+      &lt;SE /&gt;
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden items-center gap-6 md:flex">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <!-- Language switcher -->
+      <a
+        href={altPath}
+        aria-label={t(lang, "nav.switchLangLabel")}
+        class="rounded-lg px-2 py-1.5 font-mono text-xs font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      >
+        {t(lang, "nav.switchLang")}
+      </a>
+
+      <ThemeToggle />
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label={t(lang, "nav.openMenu")}
+        data-label-open={t(lang, "nav.openMenu")}
+        data-label-close={t(lang, "nav.closeMenu")}
+        class="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 md:hidden dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      >
+        <svg
+          id="menu-icon-open"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+        <svg
+          id="menu-icon-close"
+          class="hidden h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-zinc-200 bg-white px-4 pb-4 transition-colors md:hidden dark:border-zinc-800 dark:bg-zinc-950"
+  >
+    <ul class="flex flex-col gap-2 pt-2">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const iconOpen = document.getElementById("menu-icon-open")!;
+  const iconClose = document.getElementById("menu-icon-close")!;
+
+  btn.addEventListener("click", () => {
+    const isOpen = !menu.classList.contains("hidden");
+    menu.classList.toggle("hidden");
+    iconOpen.classList.toggle("hidden");
+    iconClose.classList.toggle("hidden");
+    btn.setAttribute(
+      "aria-label",
+      isOpen
+        ? btn.dataset.labelOpen ?? ""
+        : btn.dataset.labelClose ?? "",
+    );
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      iconOpen.classList.remove("hidden");
+      iconClose.classList.add("hidden");
+    });
+  });
+</script>

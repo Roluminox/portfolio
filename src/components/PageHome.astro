@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./layout/Header.astro";
+import Footer from "./layout/Footer.astro";
+import Hero from "./sections/Hero.astro";
+import About from "./sections/About.astro";
+import Timeline from "./sections/Timeline.astro";
+import Skills from "./sections/Skills.astro";
+import ProProjects from "./sections/ProProjects.astro";
+import PersoProjects from "./sections/PersoProjects.astro";
+import Achievements from "./sections/Achievements.astro";
+import Contact from "./sections/Contact.astro";
+---
+
+<BaseLayout>
+  <Header />
+
+  <!-- Spacer for fixed header -->
+  <div class="h-16"></div>
+
+  <main class="flex-1">
+    <Hero />
+    <About />
+    <Timeline />
+    <Skills />
+
+    <ProProjects />
+    <PersoProjects />
+
+    <Achievements />
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

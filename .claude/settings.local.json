@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create astro@latest:*)",
+      "Bash(npm install:*)",
+      "Bash(npx astro build:*)",
+      "Bash(npx astro dev:*)",
+      "mcp__chrome-devtools__navigate_page",
+      "mcp__chrome-devtools__take_screenshot",
+      "mcp__chrome-devtools__evaluate_script",
+      "mcp__chrome-devtools__emulate",
+      "Bash(ls -la \"C:\\\\Dev\\\\portfolio\\\\dossier de compétences\"\" 2>&1 || ls -la \"C:/Dev/portfolio/dossier de compétences/ \")",
+      "Bash(npm run build:*)",
+      "Bash(npm run dev:*)",
+      "mcp__chrome-devtools__take_snapshot",
+      "mcp__chrome-devtools__click",
+      "Bash(powershell -Command:*)",
+      "Bash(gh:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

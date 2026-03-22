@@ -1,0 +1,66 @@
+---
+import Section from "../layout/Section.astro";
+import TimelineItem from "../ui/TimelineItem.astro";
+import { experiences } from "../../data/experience";
+import { education } from "../../data/education";
+import { getLang, t, localize } from "../../i18n/utils";
+
+const lang = getLang(Astro.url);
+
+const sortedExperiences = [...experiences].sort((a, b) =>
+  b.dateStart.localeCompare(a.dateStart),
+);
+
+const sortedEducation = [...education].sort((a, b) =>
+  b.dateStart.localeCompare(a.dateStart),
+);
+---
+
+<Section id="timeline" title={t(lang, "timeline.title")} class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="mx-auto max-w-3xl space-y-16">
+    {/* Experience */}
+    <div>
+      <h3 class="mb-6 flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-500 dark:bg-accent-400"></span>
+        {t(lang, "timeline.experience")}
+      </h3>
+      <div class="relative border-l-2 border-zinc-200 dark:border-zinc-700">
+        {sortedExperiences.map((exp) => (
+          <TimelineItem
+            type="experience"
+            title={localize(exp.roleTitle, lang)}
+            subtitle={exp.employer}
+            location={exp.location}
+            dateStart={exp.dateStart}
+            dateEnd={exp.dateEnd}
+            contractType={localize(exp.contractType, lang)}
+            description={localize(exp.description, lang)}
+            technologies={exp.technologies}
+            highlights={exp.highlights.map((h) => localize(h, lang))}
+          />
+        ))}
+      </div>
+    </div>
+
+    {/* Education */}
+    <div>
+      <h3 class="mb-6 flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-500"></span>
+        {t(lang, "timeline.education")}
+      </h3>
+      <div class="relative border-l-2 border-zinc-200 dark:border-zinc-700">
+        {sortedEducation.map((edu) => (
+          <TimelineItem
+            type="education"
+            title={localize(edu.degree, lang)}
+            subtitle={edu.institution}
+            location={edu.location}
+            dateStart={edu.dateStart}
+            dateEnd={edu.dateEnd}
+            description=""
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
